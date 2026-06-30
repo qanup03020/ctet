@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CTET Pathshala — Practice Karo, Pass Karo</title>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --slate:#1c2b2d;
+    --board:#163832;
+    --chalk:#f4ead2;
+    --paper:#fbf6ea;
+    --paper2:#f1e8d4;
+    --gold:#d9a441;
+    --gold-dark:#b9831f;
+    --red:#b3503f;
+    --green:#4f7a5b;
+    --line:#d8caa6;
+    --ink:#2c2620;
+    --muted:#6e6552;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:'Inter',sans-serif;}
+  h1,h2,h3,.display{font-family:'Baloo 2',cursive;}
+  .hi{font-family:'Tiro Devanagari Hindi',serif;}
+
+  /* ---------- TOP BAR ---------- */
+  .topbar{
+    background:var(--board);
+    color:var(--chalk);
+    padding:14px 18px;
+    display:flex;align-items:center;justify-content:space-between;
+    position:sticky;top:0;z-index:50;
+    border-bottom:3px solid var(--gold);
+  }
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.15rem;letter-spacing:.3px;}
+  .brand .badge{
+    width:30px;height:30px;border-radius:7px;background:var(--gold);
+    display:flex;align-items:center;justify-content:center;color:var(--board);font-weight:800;font-family:'Baloo 2';
+  }
+  .progress-pill{font-size:.78rem;background:rgba(244,234,210,.12);padding:5px 11px;border-radius:20px;}
+
+  /* ---------- HOME ---------- */
+  .wrap{max-width:760px;margin:0 auto;padding:22px 16px 60px;}
+  .hero{
+    background:var(--board);color:var(--chalk);
+    border-radius:18px;padding:30px 24px;margin-bottom:22px;
+    position:relative;overflow:hidden;
+  }
+  .hero::after{
+    content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;
+    background:radial-gradient(circle, rgba(217,164,65,.35), transparent 70%);
+  }
+  .hero h1{font-size:1.65rem;margin:0 0 6px;line-height:1.25;}
+  .hero p{margin:0;opacity:.85;font-size:.92rem;max-width:46ch;}
+  .hero .tag{
+    display:inline-block;margin-top:14px;font-size:.75rem;background:var(--gold);
+    color:var(--board);padding:5px 12px;border-radius:20px;font-weight:700;
+  }
+
+  .section-label{
+    font-size:.75rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);
+    margin:26px 0 10px;font-weight:600;
+  }
+
+  .paper-toggle{display:flex;gap:8px;margin-bottom:18px;}
+  .paper-toggle button{
+    flex:1;padding:10px;border-radius:10px;border:2px solid var(--line);background:var(--paper2);
+    font-weight:700;font-family:'Baloo 2';cursor:pointer;color:var(--ink);font-size:.95rem;
+  }
+  .paper-toggle button.active{background:var(--green);border-color:var(--green);color:#fff;}
+
+  .subject-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .subj-card{
+    background:var(--paper2);border:1px solid var(--line);border-radius:14px;padding:16px;
+    cursor:pointer;transition:transform .15s, box-shadow .15s;position:relative;
+  }
+  .subj-card:active{transform:scale(.97);}
+  .subj-card .ico{font-size:1.5rem;}
+  .subj-card h3{font-size:.95rem;margin:8px 0 2px;font-family:'Baloo 2';}
+  .subj-card .meta{font-size:.74rem;color:var(--muted);}
+  .subj-card .dot{
+    position:absolute;top:14px;right:14px;width:8px;height:8px;border-radius:50%;background:var(--green);
+  }
+
+  .full-mock{
+    margin-top:18px;display:flex;align-items:center;justify-content:space-between;
+    background:linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color:var(--board);border-radius:14px;padding:16px 18px;cursor:pointer;
+  }
+  .full-mock h3{margin:0;font-size:1rem;}
+  .full-mock p{margin:2px 0 0;font-size:.78rem;opacity:.85;}
+  .full-mock .arrow{font-size:1.4rem;}
+
+  .tip-box{
+    margin-top:24px;border-left:4px solid var(--green);background:var(--paper2);
+    padding:14px 16px;border-radius:0 10px 10px 0;font-size:.85rem;color:var(--ink);
+  }
+  .tip-box b{color:var(--green);}
+
+  /* ---------- QUIZ ---------- */
+  .quiz-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
+  .quiz-head h2{font-size:1.1rem;margin:0;}
+  .timer{
+    font-family:'Baloo 2';font-weight:700;background:var(--board);color:var(--gold);
+    padding:6px 14px;border-radius:20px;font-size:.95rem;
+  }
+  .timer.low{color:var(--red);}
+  .qbar{height:6px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:20px;}
+  .qbar-fill{height:100%;background:var(--green);transition:width .3s;}
+
+  .qcard{background:var(--paper2);border:1px solid var(--line);border-radius:16px;padding:20px;}
+  .qcount{font-size:.75rem;color:var(--muted);font-weight:600;margin-bottom:8px;text-transform:uppercase;letter-spacing:1px;}
+  .qtext{font-size:1.05rem;line-height:1.55;margin-bottom:18px;font-weight:600;}
+  .opt{
+    display:flex;gap:10px;align-items:flex-start;background:var(--paper);border:1.5px solid var(--line);
+    border-radius:11px;padding:12px 14px;margin-bottom:10px;cursor:pointer;font-size:.92rem;line-height:1.45;
+  }
+  .opt:active{transform:scale(.985);}
+  .opt .let{
+    flex-shrink:0;width:24px;height:24px;border-radius:50%;background:var(--line);color:var(--ink);
+    display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;
+  }
+  .opt.selected{border-color:var(--gold-dark);background:#faf0d9;}
+  .opt.selected .let{background:var(--gold-dark);color:#fff;}
+  .opt.correct{border-color:var(--green);background:#e7f1e9;}
+  .opt.correct .let{background:var(--green);color:#fff;}
+  .opt.wrong{border-color:var(--red);background:#f6e6e3;}
+  .opt.wrong .let{background:var(--red);color:#fff;}
+
+  .explain{
+    margin-top:14px;padding:12px 14px;background:#fff;border-radius:10px;border:1px dashed var(--line);
+    font-size:.85rem;color:var(--muted);display:none;
+  }
+  .explain.show{display:block;}
+  .explain b{color:var(--ink);}
+
+  .quiz-nav{display:flex;gap:10px;margin-top:18px;}
+  .btn{
+    flex:1;padding:13px;border-radius:11px;border:none;font-weight:700;font-family:'Baloo 2';
+    font-size:.95rem;cursor:pointer;
+  }
+  .btn-primary{background:var(--board);color:var(--chalk);}
+  .btn-primary:disabled{opacity:.4;}
+  .btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink);flex:0 0 auto;padding:13px 18px;}
+
+  /* ---------- RESULTS ---------- */
+  .res-hero{
+    text-align:center;background:var(--board);color:var(--chalk);border-radius:18px;padding:32px 20px;margin-bottom:20px;
+  }
+  .res-score{font-family:'Baloo 2';font-size:3rem;font-weight:800;color:var(--gold);line-height:1;}
+  .res-score span{font-size:1.2rem;opacity:.6;}
+  .res-verdict{margin-top:8px;font-size:.95rem;}
+  .stat-row{display:flex;gap:10px;margin:18px 0;}
+  .stat{flex:1;background:var(--paper2);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center;}
+  .stat .n{font-family:'Baloo 2';font-size:1.4rem;font-weight:700;}
+  .stat .l{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;}
+  .stat.ok .n{color:var(--green);}
+  .stat.bad .n{color:var(--red);}
+  .stat.skip .n{color:var(--muted);}
+
+  .review-item{
+    background:var(--paper2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px;
+  }
+  .review-item .q{font-size:.88rem;font-weight:600;margin-bottom:6px;}
+  .review-item .a{font-size:.8rem;color:var(--muted);}
+  .review-item .a.wrong-tag{color:var(--red);}
+  .review-item .a.right-tag{color:var(--green);}
+
+  .hidden{display:none !important;}
+  ::-webkit-scrollbar{width:0;}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand"><div class="badge">C</div> CTET Pathshala</div>
+  <div class="progress-pill" id="topProgress">Paper 1 &amp; 2</div>
+</div>
+
+<div class="wrap">
+
+  <!-- ===================== HOME SCREEN ===================== -->
+  <div id="homeScreen">
+    <div class="hero">
+      <h1 class="hi">Mehnat se padho, sahi practice se qualify karo</h1>
+      <p>Paper 1 (Class 1–5) aur Paper 2 (Class 6–8) — dono ke liye subject-wise MCQs, explanation ke saath. Roz thoda practice karo, exam din confidence rahega.</p>
+      <div class="tag">100% Free • No login</div>
+    </div>
+
+    <div class="paper-toggle">
+      <button id="btnP1" class="active" onclick="setPaper(1)">📘 Paper 1 (Class 1–5)</button>
+      <button id="btnP2" onclick="setPaper(2)">📗 Paper 2 (Class 6–8)</button>
+    </div>
+
+    <div class="section-label">Subject-wise Practice</div>
+    <div class="subject-grid" id="subjectGrid"></div>
+
+    <div class="full-mock" onclick="startFullMock()">
+      <div>
+        <h3>⏱ Full Mock Test</h3>
+        <p id="mockDesc">30 questions • Sabhi subjects mix • Timed</p>
+      </div>
+      <div class="arrow">→</div>
+    </div>
+
+    <div class="tip-box hi">
+      <b>Tip:</b> Pehle Child Development &amp; Pedagogy strong karo — yeh dono papers mein common hai aur scoring sabse zyada predictable hoti hai. Roz ek subject ka quiz lagao, galat answers ka explanation zaroor padho.
+    </div>
+  </div>
+
+  <!-- ===================== QUIZ SCREEN ===================== -->
+  <div id="quizScreen" class="hidden">
+    <div class="quiz-head">
+      <h2 id="quizTitle">Subject Quiz</h2>
+      <div class="timer" id="timerBox">10:00</div>
+    </div>
+    <div class="qbar"><div class="qbar-fill" id="qbarFill" style="width:0%"></div></div>
+
+    <div class="qcard">
+      <div class="qcount" id="qCount">Question 1 of 10</div>
+      <div class="qtext" id="qText"></div>
+      <div id="optionsBox"></div>
+      <div class="explain" id="explainBox"></div>
+    </div>
+
+    <div class="quiz-nav">
+      <button class="btn btn-ghost" onclick="exitQuiz()">Exit</button>
+      <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()" disabled>Answer select karo</button>
+    </div>
+  </div>
+
+  <!-- ===================== RESULTS SCREEN ===================== -->
+  <div id="resultScreen" class="hidden">
+    <div class="res-hero">
+      <div class="res-score" id="resScore">0<span>/10</span></div>
+      <div class="res-verdict" id="resVerdict"></div>
+    </div>
+    <div class="stat-row">
+      <div class="stat ok"><div class="n" id="statCorrect">0</div><div class="l">Sahi</div></div>
+      <div class="stat bad"><div class="n" id="statWrong">0</div><div class="l">Galat</div></div>
+      <div class="stat skip"><div class="n" id="statSkip">0</div><div class="l">Skip</div></div>
+    </div>
+    <div class="section-label">Review — Galat Answers ka Explanation</div>
+    <div id="reviewBox"></div>
+    <div class="quiz-nav" style="margin-top:8px;">
+      <button class="btn btn-ghost" onclick="goHome()">Home</button>
+      <button class="btn btn-primary" onclick="retrySame()">Dobara Try Karo</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* =========================================================
+   CTET PATHSHALA — QUESTION BANK
+   ========================================================= */
+const QBANK = {
+  cdp: { name:"Child Dev. & Pedagogy", icon:"🧠", paper:[1,2], qs:[
+    {q:"Jean Piaget ke anusar, 'concrete operational stage' kis age group mein hoti hai?",o:["2-7 saal","7-11 saal","11-15 saal","0-2 saal"],a:1,e:"Concrete operational stage (7-11 years) mein bachhe logical thinking concrete objects ke saath kar paate hain, abstract reasoning abhi puri tarah develop nahi hoti."},
+    {q:"Vygotsky ke 'Zone of Proximal Development' (ZPD) ka matlab hai —",o:["Bachha akela jo kar sakta hai","Bachha guidance se jo kar sakta hai par akela nahi","Bachha kabhi nahi kar sakta","Sirf exam mein use hota concept"],a:1,e:"ZPD wo gap hai jo bachha akele nahi kar sakta lekin kisi adult/peer ki madad (scaffolding) se kar sakta hai — yeh teaching ke liye sabse useful zone hai."},
+    {q:"Inclusive education ka mool siddhant kya hai?",o:["Sirf gifted bachho ko alag class","Sabhi bachho ko ek hi classroom mein, unki zaroorat ke hisaab se support","Disability wale bachho ko special school bhejna","Sirf academic bachho ko priority"],a:1,e:"Inclusive education mein har bachha — chahe uski ability kuch bhi ho — ek hi classroom mein padhta hai, aur teacher unki individual needs ke hisaab se support deta hai."},
+    {q:"'Formative assessment' ka main purpose kya hai?",o:["Final grade dena","Learning process ke dauraan feedback dena taaki improvement ho","Sirf ranking banana","Bachho ko dar dikhana"],a:1,e:"Formative assessment continuous hoti hai aur seekhne ke process ke dauraan hoti hai — iska goal feedback dena hai, judgment nahi."},
+    {q:"Multiple Intelligence theory kisne di thi?",o:["Jean Piaget","Howard Gardner","Lev Vygotsky","B.F. Skinner"],a:1,e:"Howard Gardner ne 1983 mein Multiple Intelligence theory di, jisme unhone 8+ alag-alag types ki intelligence (linguistic, logical, spatial, etc.) batayi."},
+    {q:"Negative reinforcement aur punishment mein kya fark hai?",o:["Dono same hain","Negative reinforcement behavior ko increase karta hai, punishment decrease karta hai","Negative reinforcement hamesha physical hota hai","Punishment kabhi effective nahi hota"],a:1,e:"Negative reinforcement mein kisi unpleasant cheez ko hatakar desired behavior badhaya jata hai, jabki punishment behavior ko kam karne ke liye diya jata hai."},
+    {q:"Ek teacher classroom mein 'child-centered' approach apnata hai jab —",o:["Sirf teacher bolta hai, bachhe sunte hain","Bachho ke interests aur pace ko priority di jaati hai","Sirf textbook follow hota hai","Bachho ko ratta lagwaya jata hai"],a:1,e:"Child-centered approach mein curriculum aur teaching method bachho ki needs, interests aur developmental level ke around design kiya jata hai, na ki sirf content delivery."},
+    {q:"Socio-economic background ka bachhe ki learning par kya asar hota hai (NCF ke according)?",o:["Koi asar nahi padta","Yeh learning opportunities aur access ko significantly affect kar sakta hai","Sirf rural bachho ko affect karta hai","Sirf urban bachho ko affect karta hai"],a:1,e:"NCF 2005 ke according socio-economic factors — resources, home environment, language exposure — bachhe ke learning experience ko directly affect karte hain, isiliye equity zaroori hai."},
+    {q:"'Discovery learning' approach ka pioneer kaun maana jata hai?",o:["Jerome Bruner","Ivan Pavlov","Sigmund Freud","Edward Thorndike"],a:0,e:"Jerome Bruner ne discovery learning ka concept diya, jisme bachhe khud exploration aur problem-solving se naye concepts seekhte hain, sirf direct instruction se nahi."},
+    {q:"Kohlberg ki moral development theory ke stages kaunse order mein hote hain?",o:["Conventional → Pre-conventional → Post-conventional","Pre-conventional → Conventional → Post-conventional","Post-conventional → Pre-conventional → Conventional","Sabhi ek saath hote hain"],a:1,e:"Kohlberg ke according moral reasoning Pre-conventional (self-interest) se Conventional (social norms) aur phir Post-conventional (universal ethics) tak develop hoti hai."},
+    {q:"Dyslexia kis type ki learning disability hai?",o:["Math se related","Reading aur language processing se related","Motor skills se related","Memory loss se related"],a:1,e:"Dyslexia ek specific learning disability hai jo reading, spelling aur language processing ko affect karti hai, intelligence se iska koi sambandh nahi hota."},
+    {q:"Heredity aur environment dono mein se kaunsa development ko zyada affect karta hai?",o:["Sirf heredity","Sirf environment","Dono interact karke development ko shape karte hain","Koi bhi nahi"],a:2,e:"Modern developmental psychology ke according heredity aur environment dono together (nature-nurture interaction) bachhe ke development ko determine karte hain."}
+  ]},
+
+  evs: { name:"Environmental Studies (EVS)", icon:"🌱", paper:[1], qs:[
+    {q:"NCF ke according EVS padhane ka main objective kya hai?",o:["Sirf facts ratt lagwana","Bachho ko unke surrounding environment se jodna aur understanding banana","Sirf exam pass karwana","Sirf science terms sikhana"],a:1,e:"EVS ka focus environment ke saath bachhe ka direct experience aur observation based learning hai, rote memorization nahi."},
+    {q:"EVS curriculum mein 'family and friends' theme kis class ke liye relevant hai?",o:["Class 8","Class 1-2","Class 6","Class 9"],a:1,e:"Primary level (Class 1-2) mein EVS bachhe ke immediate environment — family, friends, ghar — se shuru hoti hai, phir gradually wider world tak jaati hai."},
+    {q:"Water cycle mein 'condensation' ka matlab hai —",o:["Paani ka bhaap banna","Bhaap ka paani ki boondon mein badalna","Paani ka jamna","Paani ka beh jaana"],a:1,e:"Condensation woh process hai jisme water vapor thanda hoke wapas liquid water (boondein/baadal) mein convert hota hai."},
+    {q:"Soil erosion rokne ka sabse effective natural tarika kya hai?",o:["Cement dalna","Trees aur vegetation lagana","Soil ko khali chodna","Plastic se cover karna"],a:1,e:"Trees aur plants ki roots mitti ko pakad ke rakhti hain, jisse wind aur water erosion kam hota hai."},
+    {q:"EVS teaching mein 'experiential learning' ka best example kya hoga?",o:["Diagram ratt lagwana","Bachho ko nearby park le jaakar plants observe karwana","Sirf textbook se padhna","Test lena"],a:1,e:"Experiential learning mein bachhe hands-on, real-world experiences ke through seekhte hain — jaise field trip mein khud observation karna."}
+  ]},
+
+  maths1: { name:"Mathematics (Pedagogy)", icon:"➗", paper:[1], qs:[
+    {q:"Primary level par maths padhane mein 'concrete to abstract' approach ka matlab hai —",o:["Pehle formula, phir objects","Pehle real objects/manipulatives, phir symbols/numbers","Sirf textbook use karna","Sirf mental maths"],a:1,e:"Bachhe pehle real cheezon (blocks, counters) se concept samajhte hain, uske baad abstract numbers aur symbols tak pahunchte hain — yeh Piaget ke theory se bhi align karta hai."},
+    {q:"'Place Value' samjhane ke liye best teaching tool kya hai?",o:["Sirf verbal explanation","Abacus ya base-10 blocks","Ratt lagwana","Sirf worksheet"],a:1,e:"Abacus ya base-10 blocks bachho ko visually aur physically place value (ones, tens, hundreds) samajhne mein madad karte hain."},
+    {q:"Maths anxiety kam karne ka sabse acha tarika kya hai?",o:["Zyada homework dena","Maths ko games aur real-life context se jodna","Competition karwana","Strict timing dena"],a:1,e:"Jab maths ko playful aur relatable banaya jata hai, tab bachho ka fear kam hota hai aur engagement badhta hai."},
+    {q:"NCF ke according Maths curriculum ka goal hona chahiye —",o:["Sirf calculation speed","Mathematization of thinking — logical reasoning develop karna","Sirf exam scores","Memorization"],a:1,e:"NCF 2005 zor deta hai ki maths ka goal hai bachho ki thinking ko 'mathematize' karna — yaani logical, structured reasoning develop karna, na sirf sums solve karna."}
+  ]},
+
+  lang1: { name:"Language I (Hindi/Eng Pedagogy)", icon:"🗣️", paper:[1,2], qs:[
+    {q:"Language acquisition aur language learning mein kya fark hai?",o:["Dono same hain","Acquisition natural/subconscious hoti hai, learning conscious effort se hoti hai","Acquisition sirf school mein hoti hai","Learning sirf bachpan mein hoti hai"],a:1,e:"Language acquisition naturally home environment mein hoti hai (jaise matribhasha), jabki language learning structured instruction (school) ke through hoti hai."},
+    {q:"'Whole Language Approach' kis cheez par focus karta hai?",o:["Sirf grammar rules","Meaning aur context ke through reading-writing seekhna","Sirf spelling test","Sirf phonics"],a:1,e:"Whole Language Approach bachho ko language ko ek complete, meaningful unit ki tarah seekhne par focus karta hai, isolated rules ki jagah."},
+    {q:"Bachho mein 'listening skill' develop karne ka sabse acha tarika hai —",o:["Sirf lecture dena","Stories sunana aur discussion karwana","Silent reading","Spelling test"],a:1,e:"Stories aur interactive discussion bachho ko actively sunne aur samajhne ka practice dete hain, jo listening skills strengthen karta hai."},
+    {q:"Multilingual classroom mein teacher ka role hona chahiye —",o:["Sirf ek language allow karna","Bachho ki home language ko resource ki tarah use karna","Home language ko ignore karna","Sirf English force karna"],a:1,e:"NCF ke according bachho ki mother tongue/home language ko classroom mein resource ki tarah treat karna chahiye, barrier ki tarah nahi."},
+    {q:"'Phonemic awareness' ka matlab hai —",o:["Words ki spelling yaad rakhna","Spoken words mein individual sounds ko identify aur manipulate karna","Grammar rules samajhna","Sirf reading speed"],a:1,e:"Phonemic awareness ek auditory skill hai jisme bachha words ke andar ke individual sounds (phonemes) ko pehchaan aur manipulate kar pata hai — yeh reading ki foundation hai."}
+  ]},
+
+  science2: { name:"Science (Pedagogy)", icon:"🔬", paper:[2], qs:[
+    {q:"Newton ka pehla law of motion kis concept se related hai?",o:["Force aur acceleration","Inertia","Action-Reaction","Gravity"],a:1,e:"Newton ka pehla law 'law of inertia' hai — koi bhi object apni state of rest ya motion mein tab tak rahega jab tak koi external force na lage."},
+    {q:"Science teaching mein 'inquiry-based learning' ka matlab hai —",o:["Teacher answers seedhe deta hai","Students khud questions poochke experiments se explore karte hain","Sirf textbook padhna","Sirf lecture sunna"],a:1,e:"Inquiry-based learning mein students curiosity-driven questions poochte hain aur hands-on experiments/observation se khud answers dhundte hain."},
+    {q:"Photosynthesis ke process mein plants kya release karte hain?",o:["Carbon dioxide","Oxygen","Nitrogen","Hydrogen"],a:1,e:"Photosynthesis mein plants sunlight, water aur CO2 use karke glucose banate hain aur oxygen byproduct ke roop mein release karte hain."},
+    {q:"Science practicals/lab work ka pedagogical importance kya hai?",o:["Sirf marks ke liye","Abstract concepts ko hands-on experience se concrete banana","Time pass","Koi importance nahi"],a:1,e:"Lab work students ko theoretical concepts ko directly observe aur experience karne deta hai, jisse understanding deeper aur lasting hoti hai."},
+    {q:"pH scale kis cheez ko measure karta hai?",o:["Temperature","Acidity ya alkalinity","Density","Pressure"],a:1,e:"pH scale 0-14 ke range mein kisi substance ki acidity (0-6), neutrality (7), ya alkalinity (8-14) measure karta hai."}
+  ]},
+
+  social2: { name:"Social Studies (Pedagogy)", icon:"🌍", paper:[2], qs:[
+    {q:"Social Science teaching mein 'multi-perspectivity' ka matlab hai —",o:["Ek hi viewpoint padhana","History/society ko alag-alag perspectives se dekhna sikhana","Sirf dates yaad karwana","Sirf maps padhna"],a:1,e:"Multi-perspectivity students ko sikhati hai ki kisi bhi historical/social event ko alag-alag groups apne-apne nazariye se dekh sakte hain — yeh critical thinking develop karta hai."},
+    {q:"Bharat ka Samvidhan kab lagu hua tha?",o:["15 August 1947","26 January 1950","26 November 1949","2 October 1950"],a:1,e:"Bharat ka Samvidhan 26 November 1949 ko adopt hua tha, lekin officially lagu (effective) 26 January 1950 ko hua — isliye yeh din Republic Day manaya jata hai."},
+    {q:"Geography teaching mein maps ka use kyun zaroori hai?",o:["Sirf decoration ke liye","Spatial understanding aur visualization develop karne ke liye","Sirf exam mein aata hai isliye","Koi zaroorat nahi"],a:1,e:"Maps students ki spatial thinking develop karte hain aur unhe real-world locations, distances aur relationships visually samajhne mein madad karte hain."},
+    {q:"'Civics' subject ka main goal kya hai?",o:["Sirf laws ratt lagwana","Responsible aur informed citizenship develop karna","Sirf government structure yaad karna","Exam pass karna"],a:1,e:"Civics ka goal students ko unke rights, duties aur democratic process ke baare mein aware karke responsible citizen banana hai."},
+    {q:"Economics ke pedagogy mein 'scarcity' concept kya sikhata hai?",o:["Resources unlimited hain","Resources limited hain par needs unlimited — isliye choices karni padti hain","Paisa hi sab kuch hai","Koi importance nahi"],a:1,e:"Scarcity concept students ko sikhata hai ki limited resources ke saath unlimited needs ko manage karne ke liye choices aur trade-offs karne padte hain."}
+  ]},
+
+  maths2: { name:"Mathematics (Paper 2 Pedagogy)", icon:"📐", paper:[2], qs:[
+    {q:"Upper primary level (Class 6-8) mein algebra introduce karne ka best tarika kya hai?",o:["Direct seedhe symbols se shuru karna","Patterns aur real-life situations se gradually symbols tak le jaana","Sirf formulas ratt lagwana","Skip kar dena"],a:1,e:"Algebra ko patterns aur familiar real-life contexts ke through introduce karna chahiye, taaki abstract symbols ka matlab students ko clear ho."},
+    {q:"Geometry teaching mein 'Van Hiele levels' kis cheez se related hain?",o:["Number sense","Geometric thinking ke developmental stages","Algebra skills","Statistics"],a:1,e:"Van Hiele theory geometric understanding ke 5 levels batati hai — visualization se shuru hokar abstract reasoning tak — jo geometry teaching ko guide karta hai."},
+    {q:"Maths mein 'error analysis' teacher ke liye kyun important hai?",o:["Students ko punish karne ke liye","Students ki misconceptions samajhke targeted teaching karne ke liye","Marks kaatne ke liye","Koi importance nahi"],a:1,e:"Galtiyon ka analysis karke teacher samajh sakta hai students ki thinking mein kahan gap hai, aur uske hisaab se remedial teaching kar sakta hai."}
+  ]}
+};
+
+let currentPaper = 1;
+let activeQuiz = [];     // array of question objects for current quiz
+let activeSubjectKey = "";
+let qIndex = 0;
+let userAnswers = [];    // {selected, correct, q}
+let timerInterval = null;
+let timeLeft = 0;
+
+/* ---------- HOME / SUBJECT GRID ---------- */
+function setPaper(p){
+  currentPaper = p;
+  document.getElementById('btnP1').classList.toggle('active', p===1);
+  document.getElementById('btnP2').classList.toggle('active', p===2);
+  document.getElementById('topProgress').textContent = p===1 ? "Paper 1 — Class 1–5" : "Paper 2 — Class 6–8";
+  renderSubjects();
+}
+
+function renderSubjects(){
+  const grid = document.getElementById('subjectGrid');
+  grid.innerHTML = "";
+  Object.entries(QBANK).forEach(([key, subj]) => {
+    if(!subj.paper.includes(currentPaper)) return;
+    const card = document.createElement('div');
+    card.className = "subj-card";
+    card.onclick = () => startSubjectQuiz(key);
+    card.innerHTML = `<div class="dot"></div><div class="ico">${subj.icon}</div><h3>${subj.name}</h3><div class="meta">${subj.qs.length} Questions • MCQ</div>`;
+    grid.appendChild(card);
+  });
+  document.getElementById('mockDesc').textContent = currentPaper===1
+    ? "Mix of CDP, EVS, Maths, Language I • Timed"
+    : "Mix of CDP, Science, Social Studies, Maths • Timed";
+}
+
+/* ---------- START QUIZZES ---------- */
+function startSubjectQuiz(key){
+  activeSubjectKey = key;
+  activeQuiz = shuffle([...QBANK[key].qs]).map(q => ({...q}));
+  beginQuiz(QBANK[key].name, activeQuiz.length * 50);
+}
+
+function startFullMock(){
+  let pool = [];
+  Object.entries(QBANK).forEach(([key, subj]) => {
+    if(subj.paper.includes(currentPaper)) pool = pool.concat(subj.qs.map(q=>({...q, subj:subj.name})));
+  });
+  activeSubjectKey = "mock";
+  activeQuiz = shuffle(pool).slice(0, 20);
+  beginQuiz("Full Mock Test", 20*60);
+}
+
+function shuffle(arr){
+  for(let i=arr.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]]=[arr[j],arr[i]];
+  }
+  return arr;
+}
+
+function beginQuiz(title, seconds){
+  qIndex = 0;
+  userAnswers = new Array(activeQuiz.length).fill(null);
+  timeLeft = seconds;
+  document.getElementById('homeScreen').classList.add('hidden');
+  document.getElementById('resultScreen').classList.add('hidden');
+  document.getElementById('quizScreen').classList.remove('hidden');
+  document.getElementById('quizTitle').textContent = title;
+  startTimer();
+  renderQuestion();
+}
+
+function startTimer(){
+  clearInterval(timerInterval);
+  updateTimerDisplay();
+  timerInterval = setInterval(()=>{
+    timeLeft--;
+    updateTimerDisplay();
+    if(timeLeft<=0){ clearInterval(timerInterval); finishQuiz(); }
+  },1000);
+}
+function updateTimerDisplay(){
+  const m = Math.floor(timeLeft/60), s = timeLeft%60;
+  const box = document.getElementById('timerBox');
+  box.textContent = `${m}:${s.toString().padStart(2,'0')}`;
+  box.classList.toggle('low', timeLeft<30);
+}
+
+/* ---------- RENDER QUESTION ---------- */
+function renderQuestion(){
+  const q = activeQuiz[qIndex];
+  document.getElementById('qCount').textContent = `Question ${qIndex+1} of ${activeQuiz.length}`;
+  document.getElementById('qText').textContent = q.q;
+  document.getElementById('qbarFill').style.width = `${(qIndex/activeQuiz.length)*100}%`;
+
+  const optBox = document.getElementById('optionsBox');
+  optBox.innerHTML = "";
+  const letters = ['A','B','C','D'];
+  const existing = userAnswers[qIndex];
+
+  q.o.forEach((opt, i) => {
+    const div = document.createElement('div');
+    div.className = "opt";
+    div.innerHTML = `<div class="let">${letters[i]}</div><div>${opt}</div>`;
+    if(existing !== null){
+      div.style.pointerEvents = "none";
+      if(i === q.a) div.classList.add('correct');
+      else if(i === existing && existing !== q.a) div.classList.add('wrong');
+    } else {
+      div.onclick = () => selectAnswer(i);
+    }
+    optBox.appendChild(div);
+  });
+
+  const explainBox = document.getElementById('explainBox');
+  if(existing !== null){
+    explainBox.innerHTML = `<b>Explanation:</b> ${q.e}`;
+    explainBox.classList.add('show');
+  } else {
+    explainBox.classList.remove('show');
+  }
+
+  const nextBtn = document.getElementById('nextBtn');
+  nextBtn.disabled = existing === null;
+  nextBtn.textContent = existing === null
+    ? "Answer select karo"
+    : (qIndex === activeQuiz.length-1 ? "Result Dekho →" : "Next Question →");
+}
+
+function selectAnswer(i){
+  const q = activeQuiz[qIndex];
+  userAnswers[qIndex] = i;
+  renderQuestion();
+}
+
+function nextQuestion(){
+  if(qIndex < activeQuiz.length-1){
+    qIndex++;
+    renderQuestion();
+  } else {
+    finishQuiz();
+  }
+}
+
+function exitQuiz(){
+  clearInterval(timerInterval);
+  goHome();
+}
+
+/* ---------- RESULTS ---------- */
+function finishQuiz(){
+  clearInterval(timerInterval);
+  let correct=0, wrong=0, skip=0;
+  const reviewBox = document.getElementById('reviewBox');
+  reviewBox.innerHTML = "";
+
+  activeQuiz.forEach((q, i) => {
+    const ans = userAnswers[i];
+    if(ans === null){ skip++; }
+    else if(ans === q.a){ correct++; }
+    else {
+      wrong++;
+      const div = document.createElement('div');
+      div.className = "review-item";
+      div.innerHTML = `<div class="q">${q.q}</div>
+        <div class="a wrong-tag">Aapka jawab: ${q.o[ans]}</div>
+        <div class="a right-tag">Sahi jawab: ${q.o[q.a]}</div>
+        <div class="a">${q.e}</div>`;
+      reviewBox.appendChild(div);
+    }
+  });
+
+  if(wrong===0 && skip < activeQuiz.length){
+    reviewBox.innerHTML = `<div class="review-item"><div class="q">🎉 Saare answers sahi! Bahut badhiya practice.</div></div>`;
+  }
+  if(skip===activeQuiz.length){
+    reviewBox.innerHTML = `<div class="review-item"><div class="q">Koi question attempt nahi hua. Dobara try karo!</div></div>`;
+  }
+
+  document.getElementById('resScore').innerHTML = `${correct}<span>/${activeQuiz.length}</span>`;
+  document.getElementById('statCorrect').textContent = correct;
+  document.getElementById('statWrong').textContent = wrong;
+  document.getElementById('statSkip').textContent = skip;
+
+  const pct = (correct/activeQuiz.length)*100;
+  let verdict = "";
+  if(pct>=80) verdict = "🔥 Excellent! Is subject mein aap exam-ready ho.";
+  else if(pct>=60) verdict = "👍 Achha score! Thoda aur revision karo.";
+  else if(pct>=40) verdict = "📚 Average — explanation dobara padho aur retry karo.";
+  else verdict = "💪 Abhi shuruaat hai — basics revise karke phir try karo, ghabrana nahi!";
+  document.getElementById('resVerdict').textContent = verdict;
+
+  document.getElementById('quizScreen').classList.add('hidden');
+  document.getElementById('resultScreen').classList.remove('hidden');
+}
+
+function retrySame(){
+  if(activeSubjectKey === "mock") startFullMock();
+  else startSubjectQuiz(activeSubjectKey);
+}
+
+function goHome(){
+  document.getElementById('quizScreen').classList.add('hidden');
+  document.getElementById('resultScreen').classList.add('hidden');
+  document.getElementById('homeScreen').classList.remove('hidden');
+}
+
+renderSubjects();
+</script>
+</body>
+</html>
